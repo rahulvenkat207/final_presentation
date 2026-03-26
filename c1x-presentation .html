@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>C1X Workflow Engine — Presentation</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="progress" id="progress"></div>
+    <div class="key-hint">
+      <span class="key">← →</span><span class="key">Space</span>
+    </div>
+    <div class="deck" id="deck">
+      <!-- SLIDE 1 — TITLE -->
+      <div class="slide active" id="s1">
+        <div style="position: absolute; inset: 0; pointer-events: none">
+          <div
+            style="
+              position: absolute;
+              top: -200px;
+              right: -200px;
+              width: 600px;
+              height: 600px;
+              border-radius: 50%;
+              background: radial-gradient(
+                circle,
+                rgba(249, 115, 22, 0.12) 0%,
+                transparent 70%
+              );
+            "
+          ></div>
+          <div
+            style="
+              position: absolute;
+              bottom: -150px;
+              left: -100px;
+              width: 400px;
+              height: 400px;
+              border-radius: 50%;
+              background: radial-gradient(
+                circle,
+                rgba(99, 102, 241, 0.08) 0%,
+                transparent 70%
+              );
+            "
+          ></div>
+        </div>
+        <div
+          style="
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            height: 100%;
+          "
+        >
+          <div class="title-badge">
+            <span class="title-dot"></span>Founders Fix Challenge · C1X
+          </div>
+          <h1>C1X Workflow<br /><span class="orange">Engine</span></h1>
+          <p class="title-sub">
+            A framework-agnostic Workflow Builder UI Library — built once,
+            deployed everywhere.
+          </p>
+          <div class="title-stack">
+            <span class="tech-pill">TypeScript</span>
+            <span class="tech-pill">Web Components</span>
+            <span class="tech-pill">LiteGraph.js</span>
+            <span class="tech-pill">Shoelace</span>
+            <span class="tech-pill">Vite</span>
+            <span class="tech-pill">npm published ✓</span>
+          </div>
+          <div class="title-authors">
+            <span
+              style="
+                font-size: 12px;
+                font-family: &quot;DM Mono&quot;, monospace;
+                color: var(--text3);
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+              "
+              >Built by</span
+            >
+            <span class="author-name">Vishnu Priya</span>
+            <span class="author-sep">&amp;</span>
+            <span class="author-name">Jashera</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 2 — PROBLEM -->
+      <div class="slide" id="s2">
+        <div class="slide-label">01 — The Problem</div>
+        <h2>
+          Building for <span class="orange">two frameworks</span> means building
+          twice
+        </h2>
+        <div class="two-col">
+          <div class="pain-card bad">
+            <span class="pain-tag bad">❌ Without this library</span>
+            <ul class="pain-list">
+              <li>React team builds a workflow builder for React</li>
+              <li>Angular team rebuilds the same thing from scratch</li>
+              <li>Two codebases, two bug trackers, two release cycles</li>
+              <li>Inconsistent JSON output between platforms</li>
+              <li>No shared data contract for the backend</li>
+            </ul>
+          </div>
+          <div class="pain-card good">
+            <span class="pain-tag good">✅ With C1X Workflow Engine</span>
+            <ul class="pain-list">
+              <li>One library published to npm</li>
+              <li>React installs it — works immediately</li>
+              <li>Angular installs it — same behavior</li>
+              <li>Identical JSON output from both platforms</li>
+              <li>One source of truth for the entire team</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3 — SOLUTION -->
+      <div class="slide" id="s3">
+        <div class="slide-label">02 — The Solution</div>
+        <h2>One library. <span class="orange">Any framework.</span></h2>
+        <div class="three-col">
+          <div class="sol-card">
+            <div class="sol-icon" style="background: rgba(249, 115, 22, 0.1)">
+              ✍️
+            </div>
+            <div class="sol-title">Write Once</div>
+            <div class="sol-desc">
+              Pure TypeScript core with zero framework imports. Logic lives
+              completely independently of any UI framework.
+            </div>
+          </div>
+          <div class="sol-card">
+            <div class="sol-icon" style="background: rgba(99, 102, 241, 0.1)">
+              📦
+            </div>
+            <div class="sol-title">Ship Anywhere</div>
+            <div class="sol-desc">
+              Wrapped as a Web Component — a browser-native HTML tag. React,
+              Angular, Vue, plain HTML all consume it natively.
+            </div>
+          </div>
+          <div class="sol-card">
+            <div class="sol-icon" style="background: rgba(16, 185, 129, 0.1)">
+              🗂️
+            </div>
+            <div class="sol-title">Speak One Language</div>
+            <div class="sol-desc">
+              Every interaction exports clean JSON — workflowId, nodes array,
+              edges array. One contract for the backend, always.
+            </div>
+          </div>
+        </div>
+        <div class="npm-banner">
+          <span style="color: var(--text3); font-size: 11px">$</span>
+          <span class="npm-cmd">npm install c1x-workflow-builder</span>
+          <div class="npm-checks">
+            <span class="npm-check">✓ React</span>
+            <span class="npm-check">✓ Angular</span>
+            <span class="npm-check">✓ Plain HTML</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4 — ARCHITECTURE OVERVIEW -->
+      <div class="slide" id="s4">
+        <div class="slide-label">03 — System Breakdown</div>
+        <h2>
+          How we split the system into <span class="orange">smaller parts</span>
+        </h2>
+        <div class="diagram-wrap">
+          <img
+            src="mermaid-diagram.png"
+            alt="Architecture Overview — Phase layers"
+          />
+        </div>
+      </div>
+
+      <!-- SLIDE 5 — FRAMEWORK AGNOSTIC -->
+      <div class="slide" id="s5">
+        <div class="slide-label">04 — Framework Agnostic</div>
+        <h2>It's just an <span class="orange">HTML tag</span></h2>
+        <div class="diagram-wrap" style="max-height: 220px">
+          <img
+            src="mermaid-diagram (1).png"
+            alt="Pure TS wraps into Web Component registers as HTML tag used by React Angular Vue"
+          />
+        </div>
+        <div style="display: flex; gap: 14px; margin-top: 18px; flex-shrink: 0">
+          <div
+            style="
+              flex: 1;
+              background: var(--dark3);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              padding: 14px 16px;
+              font-size: 12px;
+              color: var(--text2);
+            "
+          >
+            <strong
+              style="color: var(--text); display: block; margin-bottom: 4px"
+              >Custom Elements API</strong
+            >Browser-native standard — no polyfill needed in modern browsers
+          </div>
+          <div
+            style="
+              flex: 1;
+              background: var(--dark3);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              padding: 14px 16px;
+              font-size: 12px;
+              color: var(--text2);
+            "
+          >
+            <strong
+              style="color: var(--text); display: block; margin-bottom: 4px"
+              >Shadow DOM</strong
+            >Hard style isolation — host CSS cannot break internal layout
+          </div>
+          <div
+            style="
+              flex: 1;
+              background: var(--dark3);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              padding: 14px 16px;
+              font-size: 12px;
+              color: var(--text2);
+            "
+          >
+            <strong
+              style="color: var(--text); display: block; margin-bottom: 4px"
+              >composed: true events</strong
+            >Custom events pierce the shadow boundary to the host app
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 6 — CORE ENGINE -->
+      <div class="slide" id="s6">
+        <div class="slide-label">05 — Phase 2 · Core Engine</div>
+        <h2>The <span class="orange">Brain</span> — Pure TypeScript</h2>
+        <div class="engine-layout">
+          <div class="diagram-wrap" style="margin-top: 0">
+            <img
+              src="mermaid-diagram (2).png"
+              alt="WorkflowEngine Facade over Store History DAGValidator JSONSerializer"
+            />
+          </div>
+          <div class="engine-rules">
+            <div class="rule-card">
+              <div class="rule-num">01</div>
+              <div class="rule-text">
+                <strong>Zero DOM</strong>Runs in Node.js, testable without a
+                browser. No window or document references.
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-num">02</div>
+              <div class="rule-text">
+                <strong>Zero Framework Imports</strong>No React, no Angular, no
+                LiteGraph in the core. Pure logic only.
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-num">03</div>
+              <div class="rule-text">
+                <strong>Serializable Always</strong>Any state snapshot can be
+                exported to JSON at any point in time.
+              </div>
+            </div>
+            <div class="rule-card">
+              <div class="rule-num">04</div>
+              <div class="rule-text">
+                <strong>Façade Pattern</strong>WorkflowEngine is the only public
+                import. Store, Validator, History are internal.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 7 — DAG VALIDATION -->
+      <div class="slide" id="s7">
+        <div class="slide-label">06 — Validation · DAG</div>
+        <h2>Preventing invalid <span class="orange">workflows</span></h2>
+        <div class="diagram-wrap" style="max-height: 200px">
+          <img
+            src="mermaid-diagram (3).png"
+            alt="DAG cycle detection — Audience Wait Filter Action End with blocked reverse edge"
+          />
+        </div>
+        <div class="three-col" style="margin-top: 18px; flex-shrink: 0">
+          <div
+            style="
+              background: var(--dark3);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              padding: 14px 16px;
+            "
+          >
+            <div
+              style="
+                font-size: 10px;
+                font-family: &quot;DM Mono&quot;, monospace;
+                color: var(--orange);
+                margin-bottom: 6px;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+              "
+            >
+              DFS Algorithm
+            </div>
+            <div style="font-size: 12px; color: var(--text2); line-height: 1.5">
+              Before every edge commit, check if target can reach source. If yes
+              — blocked immediately.
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--dark3);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              padding: 14px 16px;
+            "
+          >
+            <div
+              style="
+                font-size: 10px;
+                font-family: &quot;DM Mono&quot;, monospace;
+                color: var(--orange);
+                margin-bottom: 6px;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+              "
+            >
+              7 Checks Total
+            </div>
+            <div style="font-size: 12px; color: var(--text2); line-height: 1.5">
+              No cycles · Single root · End nodes · Param validation · No orphan
+              edges
+            </div>
+          </div>
+          <div
+            style="
+              background: var(--dark3);
+              border: 1px solid var(--border);
+              border-radius: 10px;
+              padding: 14px 16px;
+            "
+          >
+            <div
+              style="
+                font-size: 10px;
+                font-family: &quot;DM Mono&quot;, monospace;
+                color: var(--orange);
+                margin-bottom: 6px;
+                text-transform: uppercase;
+                letter-spacing: 0.08em;
+              "
+            >
+              Pre-commit
+            </div>
+            <div style="font-size: 12px; color: var(--text2); line-height: 1.5">
+              Invalid state never enters the engine. Rejected before touching
+              the store.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 8 — CANVAS RENDERER -->
+      <div class="slide" id="s8">
+        <div class="slide-label">07 — Phase 3 · Canvas Renderer</div>
+        <h2>LiteGraph <span class="orange">Canvas</span> Pipeline</h2>
+        <div class="diagram-wrap">
+          <img
+            src="mermaid-diagram (4).png"
+            alt="Sidebar to CanvasManager to LiteGraph render loop EdgeManager EngineSync"
+          />
+        </div>
+      </div>
+
+      <!-- SLIDE 9 — SEQUENCE DIAGRAM -->
+      <div class="slide" id="s9">
+        <div class="slide-label">08 — User Interaction Flow</div>
+        <h2>Drop → Configure → <span class="orange">Connect</span></h2>
+        <div class="diagram-wrap diagram-wrap-lg">
+          <img
+            class="diagram-sequence"
+            src="mermaid-diagram (5).png"
+            alt="Sequence diagram User LiteGraph EngineSync WorkflowEngine ModalManager"
+          />
+        </div>
+      </div>
+
+      <!-- SLIDE 10 — WEB COMPONENT API -->
+      <div class="slide" id="s10">
+        <div class="slide-label">09 — Phase 5 · Web Component</div>
+        <h2>Three doors to the <span class="orange">component</span></h2>
+        <div class="diagram-wrap diagram-wrap-xl">
+          <img
+            src="mermaid-diagram (6).png"
+            alt="Host App Attributes Methods Events to Web Component Shadow DOM"
+          />
+        </div>
+      </div>
+
+      <!-- SLIDE 11 — JSON SCHEMA -->
+      <div class="slide" id="s11">
+        <div class="slide-label">10 — Data Contract</div>
+        <h2>Clean <span class="orange">JSON</span> output — the spec schema</h2>
+        <div class="diagram-wrap diagram-wrap-lg2">
+          <img
+            class="diagram-zoom"
+            src="mermaid-diagram (7).png"
+            alt="WorkflowGraph workflowId nodes edges node types audience wait filter action"
+          />
+        </div>
+      </div>
+
+      <!-- SLIDE 12 — NPM INTEGRATION -->
+      <div class="slide" id="s12">
+        <div class="slide-label">11 — Integration · npm</div>
+        <h2>Install. Import. <span class="orange">Done.</span></h2>
+        <div class="code-cols">
+          <div class="code-panel">
+            <div class="code-header">
+              <div class="code-dot" style="background: #61dafb"></div>
+              React — App.tsx
+            </div>
+            <div class="code-body">
+              <span class="kw">import</span>
+              <span class="str">'c1x-workflow-builder'</span><br /><br />
+              <span class="kw">function</span> App() &#123;<br />
+              &nbsp;&nbsp;<span class="kw">const</span> ref = useRef(<span
+                class="kw"
+                >null</span
+              >)<br /><br />
+              &nbsp;&nbsp;<span class="cm">// listen to events</span><br />
+              &nbsp;&nbsp;el.addEventListener(<span class="str"
+                >'workflow-change'</span
+              >, e =&gt; &#123;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;console.log(e.detail.json)<br />
+              &nbsp;&nbsp;&#125;)<br /><br />
+              &nbsp;&nbsp;<span class="kw">return</span> (<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag"
+                >&lt;c1x-workflow-builder</span
+              ><br />
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr">ref</span
+              >=&#123;ref&#125;<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="attr"
+                >workflow-id</span
+              >=<span class="str">"camp-001"</span><br />
+              &nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">/&gt;</span><br />
+              &nbsp;&nbsp;)<br />
+              &#125;<br /><br />
+              <span class="cm">// call methods imperatively</span><br />
+              ref.current.<span class="kw">getWorkflow</span>()
+            </div>
+          </div>
+          <div class="code-panel">
+            <div class="code-header">
+              <div class="code-dot" style="background: #dd0031"></div>
+              Angular — component.ts
+            </div>
+            <div class="code-body">
+              <span class="cm">// main.ts</span><br />
+              <span class="kw">import</span>
+              <span class="str">'c1x-workflow-builder'</span><br /><br />
+              <span class="cm">// app.module.ts</span><br />
+              schemas: [<span class="kw">CUSTOM_ELEMENTS_SCHEMA</span
+              >]<br /><br />
+              <span class="cm">// component.html</span><br />
+              <span class="tag">&lt;c1x-workflow-builder</span><br />
+              &nbsp;&nbsp;<span class="attr">#builder</span><br />
+              &nbsp;&nbsp;<span class="attr">workflow-id</span>=<span
+                class="str"
+                >"camp-001"</span
+              ><br />
+              <span class="tag">&gt;&lt;/c1x-workflow-builder&gt;</span
+              ><br /><br />
+              <span class="cm">// component.ts — zone.run() for CD</span><br />
+              @ViewChild(<span class="str">'builder'</span>) builder:
+              ElementRef<br /><br />
+              getWorkflow() &#123;<br />
+              &nbsp;&nbsp;<span class="kw">return</span> this.builder<br />
+              &nbsp;&nbsp;&nbsp;&nbsp;.nativeElement.<span class="kw"
+                >getWorkflow</span
+              >()<br />
+              &#125;
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 13 — TECH STACK -->
+      <div class="slide" id="s13">
+        <div class="slide-label">12 — Tech Stack</div>
+        <h2>Every tool chosen for <span class="orange">independence</span></h2>
+        <div class="diagram-wrap diagram-wrap-lg2" style="margin-top: 16px">
+          <img
+            class="diagram-zoom"
+            src="mermaid-diagram (8).png"
+            alt="Tech Stack TypeScript LiteGraph Shoelace Vite Web Components"
+          />
+        </div>
+        <div class="stack-grid">
+          <div class="stack-card">
+            <div class="stack-icon">🔷</div>
+            <div class="stack-name">TypeScript</div>
+            <div class="stack-why">
+              Strict mode · Zero any-casts · Full safety
+            </div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-icon">🎨</div>
+            <div class="stack-name">LiteGraph.js</div>
+            <div class="stack-why">Canvas · No React dep · Node editors</div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-icon">🧩</div>
+            <div class="stack-name">Shoelace</div>
+            <div class="stack-why">Web Component UI · Accessible modals</div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-icon">⚡</div>
+            <div class="stack-name">Vite</div>
+            <div class="stack-why">ESM + CJS dual output · Fast builds</div>
+          </div>
+          <div class="stack-card">
+            <div class="stack-icon">🌐</div>
+            <div class="stack-name">Web Components</div>
+            <div class="stack-why">Shadow DOM · Composed events · Native</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 14 — KEY DECISIONS -->
+      <div class="slide" id="s14">
+        <div class="slide-label">13 — Key Decisions</div>
+        <h2>
+          Short-term ease vs <span class="orange">long-term correctness</span>
+        </h2>
+        <div class="decisions-table">
+          <div class="d-header">
+            <span>We Chose</span><span>Instead of</span><span>Because</span>
+          </div>
+          <div class="decision-row">
+            <span class="decision-col">Web Components</span
+            ><span class="decision-col">React component lib</span
+            ><span class="decision-col"
+              >Works in React AND Angular without adapters</span
+            >
+          </div>
+          <div class="decision-row">
+            <span class="decision-col">LiteGraph.js</span
+            ><span class="decision-col">React Flow</span
+            ><span class="decision-col"
+              >React Flow requires React as a peer dependency</span
+            >
+          </div>
+          <div class="decision-row">
+            <span class="decision-col">Shadow DOM</span
+            ><span class="decision-col">CSS prefixes .c1x-*</span
+            ><span class="decision-col"
+              >Browser-enforced isolation — not a gentleman's agreement</span
+            >
+          </div>
+          <div class="decision-row">
+            <span class="decision-col">EventBus (no DOM)</span
+            ><span class="decision-col">DOM CustomEvents in core</span
+            ><span class="decision-col"
+              >Core runs in Node.js for testing without a browser</span
+            >
+          </div>
+          <div class="decision-row">
+            <span class="decision-col">Validate before commit</span
+            ><span class="decision-col">Validate on export only</span
+            ><span class="decision-col"
+              >Invalid state never enters the engine at all</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 15 — DEMO -->
+      <div class="slide" id="s15">
+        <div class="slide-label">14 — Live Demo</div>
+        <h2>See it <span class="orange">working</span></h2>
+        <div class="demo-steps">
+          <div class="demo-step">
+            <div class="demo-step-num">1</div>
+            <div class="demo-step-title">Load Sample Workflow</div>
+            <div class="demo-step-desc">
+              8 nodes, 7 edges pre-loaded. Cart abandonment campaign.
+            </div>
+          </div>
+          <div class="demo-step">
+            <div class="demo-step-num">2</div>
+            <div class="demo-step-title">Drop + Configure a Node</div>
+            <div class="demo-step-desc">
+              Drag from sidebar. Double-click to configure. JSON updates live.
+            </div>
+          </div>
+          <div class="demo-step">
+            <div class="demo-step-num">3</div>
+            <div class="demo-step-title">Draw a Connection</div>
+            <div class="demo-step-desc">
+              Edge appears. JSON edge count increases instantly.
+            </div>
+          </div>
+          <div class="demo-step">
+            <div class="demo-step-num">4</div>
+            <div class="demo-step-title">Try a Cycle</div>
+            <div class="demo-step-desc">
+              Connect backwards. Rejected. No edge created. Warning shown.
+            </div>
+          </div>
+          <div class="demo-step">
+            <div class="demo-step-num">5</div>
+            <div class="demo-step-title">Validate + Export</div>
+            <div class="demo-step-desc">
+              Click Validate — green success. Export — clean JSON copied.
+            </div>
+          </div>
+          <div class="demo-step">
+            <div class="demo-step-num">6</div>
+            <div class="demo-step-title">React + Angular</div>
+            <div class="demo-step-desc">
+              Same package. Same behavior. Both working on npm install.
+            </div>
+          </div>
+        </div>
+        <div class="demo-urls">
+          <div class="url-chip">
+            <span class="url-dot"></span>Demo — 127.0.0.1:4173/demo
+          </div>
+          <div class="url-chip">
+            <span class="url-dot"></span>React — 127.0.0.1:5173
+          </div>
+          <div class="url-chip">
+            <span class="url-dot"></span>Angular — 127.0.0.1:4200
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 17 — Q&A -->
+      <div class="slide" id="s17">
+        <div class="qa-big">Q&amp;A</div>
+        <div class="qa-center">
+          <h1>Q <span class="orange">&amp;</span> A</h1>
+        </div>
+      </div>
+    </div>
+
+    <!-- NAV -->
+    <div class="nav">
+      <button id="prev" onclick="navigate(-1)">←</button>
+      <div class="nav-dots" id="dots"></div>
+      <button id="next" onclick="navigate(1)">→</button>
+      <span class="slide-counter" id="counter">1 / 17</span>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
